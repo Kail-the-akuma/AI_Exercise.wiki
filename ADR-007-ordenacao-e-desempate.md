@@ -55,7 +55,7 @@ quinze votos continua acima de uma ideia nova com três, por muito recente que s
 é assim que tem de ser, porque a lista ordena por apoio real.
 
 Esta decisão mitiga, não resolve. O sinal fica para observação depois do lançamento,
-conforme [05](05-Plano-de-Entrega), e qualquer resposta mais forte é uma
+conforme [05](../05-Plano-de-Entrega.md), e qualquer resposta mais forte é uma
 mudança de âmbito que precisa de decisão humana.
 
 **Verificação.** O desempate é verificado de forma explícita nos testes de unidade e

@@ -49,7 +49,7 @@ um pedido repetido é ainda mais fácil de provocar.
 **Más.** A deteção da violação depende de reconhecer o erro específico devolvido pelo
 SQLite, o que é código a mais do que um simples `try`. Por isso o índice tem nome
 explícito na configuração do EF Core, e por isso este comportamento tem teste de
-integração próprio, descrito em [07](07-Plano-de-Verificacao).
+integração próprio, descrito em [07](../07-Plano-de-Verificacao.md).
 
 Se a base de dados mudar de motor, esse tratamento tem de ser revisto, porque o erro
 devolvido é diferente.

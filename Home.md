@@ -9,11 +9,22 @@ Ninguém se compromete a construir o que ganha, e isso é intencional.
 
 ## Estado
 
-Fase de planeamento. Ainda não existe código. O briefing está fechado e a arquitetura
-está decidida e documentada.
+**Em produção desde 17 de novembro de 2026.** A aplicação está publicada num servidor da
+empresa, servida pelo IIS, com autenticação integrada do Windows, e foi usada por uma
+pessoa real com identidade verdadeira.
 
-O nome de produto ainda não foi escolhido. `IdeaBoard` é um nome de trabalho usado
-apenas como identificador de código, em namespaces, caminhos e no nome do site do IIS.
+Construída entre 4 e 17 de novembro de 2026. São 217 ficheiros C#, cerca de 21 600 linhas
+contando testes, 282 testes de unidade e integração, 37 cenários ponta a ponta, e 27
+registos de decisão.
+
+`IdeaBoard` é o identificador de código, usado em namespaces, caminhos e no nome da
+aplicação no IIS. O nome de produto em prosa continua por escolher.
+
+> **Sobre os endereços e os nomes de máquina nesta documentação.** O servidor, o domínio e
+> as aplicações vizinhas aparecem como marcadores, do género `SERVIDOR-APP` e
+> `servidor-app.dominio.interno`, e não com os nomes verdadeiros. Onde a distinção entre a
+> forma curta e a forma qualificada de um nome importa, os marcadores preservam-na, porque
+> é a forma do nome que decide e não o nome.
 
 ## Por onde começar
 
@@ -23,34 +34,29 @@ assumem que ele já foi lido.
 | Página | Para quê |
 |---|---|
 | [Briefing](Briefing) | Problema, objetivo, produto mínimo, o que fica de fora, riscos assumidos |
-| [01. Arquitetura](01-Arquitetura) | Visão geral do sistema, estrutura da solução, fluxo de um pedido |
-| [02. Especificação funcional](02-Especificacao-Funcional) | As quatro funcionalidades em detalhe, ecrãs, regras e validações |
-| [03. Modelo de dados](03-Modelo-de-Dados) | Entidades, índices, configuração EF Core, migrações |
-| [04. Requisitos não funcionais e segurança](04-Requisitos-Nao-Funcionais-e-Seguranca) | Carga, desempenho, segurança, privacidade, retenção |
-| [05. Plano de entrega](05-Plano-de-Entrega) | Fases, pré requisitos e dependências externas |
-| [06. Operação e publicação](06-Operacao-e-Publicacao) | Entra ID, IIS, backup, métricas, correções manuais |
-| [07. Plano de verificação](07-Plano-de-Verificacao) | Estratégia de testes e verificação manual antes do lançamento |
-| [Registos de decisão](ADR) | Uma decisão por página, com alternativas e consequências |
+| [01. Arquitetura](01-Arquitetura) | Como está construída, e porquê assim |
+| [02. Especificação funcional](02-Especificacao-Funcional) | O que cada ecrã faz, e o que não faz |
+| [03. Modelo de dados](03-Modelo-de-Dados) | Tabelas, chaves e invariantes |
+| [06. Operação e publicação](06-Operacao-e-Publicacao) | Como se publica, como se corrige, o que nunca se toca |
+| [07. Plano de verificação](07-Plano-de-Verificacao) | Os três níveis de teste e a lista que só uma pessoa pode fazer |
 
-## Resumo técnico
+## Como foi construída
 
-| | |
+Este projeto foi um exercício de desenvolvimento assistido por IA. Uma pessoa, cinco
+papéis de agente em sessões separadas, cada um dono de um conjunto de ficheiros e de mais
+nenhum.
+
+| Página | Para quê |
 |---|---|
-| Plataforma | .NET 10 (LTS) |
-| Aplicação | ASP.NET Core Razor Pages, renderização no servidor |
-| Dados | EF Core sobre SQLite |
-| Autenticação | Microsoft Entra ID por OpenID Connect |
-| Publicação | IIS num servidor interno, hosting in-process |
-| Testes | xUnit, mais Playwright para os testes ponta a ponta |
+| [Post mortem](Post-Mortem-Desenvolvimento-Assistido) | O que funcionou, o que correu mal, e o que o servidor ensinou em duas horas |
+| [Os cinco papéis](08-Prompts-dos-Agentes) | As fronteiras de ficheiros e os encargos de cada papel |
+| [Agentes e colaboração agêntica](Agentes-e-Colaboracao-Agentica) | A nota de método por trás da topologia |
 
-## Decisões ainda em aberto
+## O âmbito, que é a regra mais importante
 
-Registadas aqui para não desaparecerem. Nenhuma delas bloqueia o arranque da Fase 1,
-com exceção da primeira.
+O briefing fixa quatro funcionalidades e exclui tudo o resto de forma deliberada. As
+exclusões não são omissões nem oportunidades de melhoria, e a lista em vigor está no fim
+do [02](02-Especificacao-Funcional).
 
-* **Nome de produto e identificador de código.** Tem de ficar decidido antes de criar
-  a solução, porque depois fica espalhado por namespaces e caminhos.
-* **Valores alvo dos critérios de sucesso.** O briefing pede que sejam fixados pela
-  equipa antes do lançamento.
-* **Necessidade de client secret no registo do Entra ID.** A confirmar num spike
-  curto, conforme [ADR-003](ADR-003-autenticacao-entra-id).
+Encolheu duas vezes, cada uma por decisão explícita de quem é dono do produto, registada
+com data. Ter encolhido não a torna negociável.

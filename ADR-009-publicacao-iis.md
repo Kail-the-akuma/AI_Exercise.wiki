@@ -1,6 +1,6 @@
 # ADR-009. IIS in-process, com persistência das chaves de Data Protection
 
-**Estado**: Aceite. **Data**: 30 de outubro de 2026.
+**Estado**: Aceite, parcialmente substituído pelo [ADR-014](ADR-014-autenticacao-integrada-windows.md) quanto ao que as chaves protegem. **Data**: 30 de outubro de 2026.
 
 ## Contexto
 
@@ -18,7 +18,7 @@ o pool de aplicações limitado a um processo de trabalho.
 As **chaves de Data Protection são persistidas numa pasta no disco**, com nome de
 aplicação definido de forma explícita.
 
-A configuração completa está em [06](06-Operacao-e-Publicacao).
+A configuração completa está em [06](../06-Operacao-e-Publicacao.md).
 
 ## A razão de a persistência das chaves estar neste ADR
 
@@ -34,7 +34,7 @@ durante o teste.
 
 É um problema de configuração de servidor que se manifesta como se fosse um defeito da
 aplicação, e por isso está registado como decisão e não enterrado numa lista de
-passos. A verificação está na lista de [07](07-Plano-de-Verificacao), e consiste
+passos. A verificação está na lista de [07](../07-Plano-de-Verificacao.md), e consiste
 em reciclar o pool de propósito e confirmar que uma sessão já iniciada sobrevive.
 
 ## Alternativas consideradas

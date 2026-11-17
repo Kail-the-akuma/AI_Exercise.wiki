@@ -40,7 +40,7 @@ maturidade, e sem ganho nenhum em simplicidade.
 o ambiente de desenvolvimento é idêntico ao de produção. Os testes de integração
 correm contra o mesmo motor que corre em produção, o que é raro e valioso.
 
-**Más, e todas com resposta documentada em [06](06-Operacao-e-Publicacao).**
+**Más, e todas com resposta documentada em [06](../06-Operacao-e-Publicacao.md).**
 
 O SQLite aceita leituras concorrentes mas uma única escrita de cada vez. Daqui decorre
 a limitação a um processo de trabalho no IIS, que é a definição mais fácil de esquecer

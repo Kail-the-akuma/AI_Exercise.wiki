@@ -1,6 +1,6 @@
 # ADR-004. Tabela local de utilizadores, com o identificador de objeto como chave
 
-**Estado**: Aceite. **Data**: 30 de outubro de 2026.
+**Estado**: Aceite, parcialmente substituído pelo [ADR-023](ADR-023-chave-da-tabela-de-utilizadores.md) quanto à chave e à coluna do email. **Data**: 30 de outubro de 2026.
 
 ## Contexto
 
@@ -53,5 +53,5 @@ continua a aparecer com o nome antigo nas ideias e nos votos antigos. É aceitá
 
 **Também má.** A tabela só contém quem já entrou, e não a equipa toda. Isto tem
 consequência direta no cálculo da percentagem de participação pedida pelo briefing, e
-está explicado em [06](06-Operacao-e-Publicacao). Usar esta tabela como
+está explicado em [06](../06-Operacao-e-Publicacao.md). Usar esta tabela como
 denominador daria um número indevidamente otimista.

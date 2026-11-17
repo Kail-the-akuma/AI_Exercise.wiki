@@ -27,7 +27,7 @@ invalidação a resolver por cima.
 **Boas.** Existe um único facto e uma única fonte dele. A contagem não pode divergir
 dos votos que a compõem, porque é derivada deles no momento em que é lida. O modelo
 tem menos uma coluna para manter coerente, e as correções manuais descritas em
-[06](06-Operacao-e-Publicacao) não podem desalinhar contagens.
+[06](../06-Operacao-e-Publicacao.md) não podem desalinhar contagens.
 
 **Más.** Cada leitura do ranking faz uma agregação. Com algumas centenas ou alguns
 milhares de linhas de `Vote`, o custo é irrelevante, e os índices existentes tornam no

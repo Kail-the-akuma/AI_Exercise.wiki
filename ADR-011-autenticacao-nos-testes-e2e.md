@@ -1,6 +1,6 @@
 # ADR-011. Autenticação por handler de teste, fora do projeto web
 
-**Estado**: Aceite. **Data**: 30 de outubro de 2026.
+**Estado**: Substituído pelo [ADR-016](ADR-016-identidade-nos-testes-por-host-proprio.md). **Data**: 30 de outubro de 2026.
 
 ## Contexto
 
@@ -68,6 +68,6 @@ utilizador local a partir de claims verdadeiras ficam todos por verificar.
 Uma suite verde não prova que a entrada em sessão funciona.
 
 A compensação é a verificação manual obrigatória antes de cada lançamento, listada em
-[07](07-Plano-de-Verificacao), que inclui iniciar sessão com uma conta real de
+[07](../07-Plano-de-Verificacao.md), que inclui iniciar sessão com uma conta real de
 alguém que nunca entrou antes. Essa compensação não é opcional, e é a razão pela qual
 esta decisão é aceitável.
